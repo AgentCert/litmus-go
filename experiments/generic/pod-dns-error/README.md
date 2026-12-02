@@ -8,7 +8,7 @@
 </tr>
 <tr>
  <td> Pod DNS Error </td>
- <td> It injects chaos to spoof dns resolution in kubernetes pods. It causes loss of access to services by blocking dns resolution of hostnames/domains </td>
+ <td> This experiment disrupts DNS resolution for selected hostnames or domains in target Kubernetes pods, causing lookups to fail until the chaos is reverted. </td>
  <td> <a href="https://litmuschaos.github.io/litmus/experiments/categories/pods/pod-dns-error/"> Here </a> </td>
  </tr>
  </table>

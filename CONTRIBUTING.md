@@ -1,5 +1,14 @@
 # Contributing to Litmus-Go
 
+This checkout is the ACE `litmus-go` submodule. For ACE changes, follow the
+[ACE contribution guide](../CONTRIBUTING.md), submit changes in this submodule's
+repository, and update the monorepo's pinned submodule revision. For an ITBench
+fault, also update its matching definition in
+[`chaos-charts/faults/itbench`](../chaos-charts/faults/itbench/).
+
+The LitmusChaos issue and community links below describe contributions to the
+upstream Litmus project.
+
 Litmus is an Apache 2.0 Licensed project and uses the standard GitHub pull requests process to review and accept contributions.
 
 There are several areas of Litmus that could use your help. For starters, you could help in improving the sections in this document by either creating a new issue describing the improvement or submitting a pull request to this repository. 

@@ -8,7 +8,7 @@
 </tr>
 <tr>
  <td> Pod Network Loss </td>
- <td> This experiment injects chaos to disrupt network connectivity to kubernetes pods.The application pod should be healthy once chaos is stopped. It causes loss of access to application replica by injecting packet loss using pumba </td>
+ <td> This experiment injects packet loss into a target pod's network namespace with Linux traffic control (tc/netem), then removes the rule when chaos ends. It tests application behavior during impaired connectivity. </td>
  <td>  <a href="https://litmuschaos.github.io/litmus/experiments/categories/pods/pod-network-loss/"> Here </a> </td>
  </tr>
  </table>

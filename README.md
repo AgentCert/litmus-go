@@ -1,4 +1,26 @@
-# LitmusGo:
+# Litmus Go in ACE
+
+This submodule contains the Go executors for the fault definitions in
+[`chaos-charts`](../chaos-charts/README.md). It has two separate experiment
+runners:
+
+| Runner | Source | Image | Fault definitions |
+| --- | --- | --- | --- |
+| Litmus experiments | [`bin/experiment`](bin/experiment/experiment.go) and [`bin/helper`](bin/helper/helper.go) | `litmuschaos/go-runner` | [`experiments/`](experiments/) and the Litmus charts |
+| ACE ITBench faults | [`bin/itbench-experiment`](bin/itbench-experiment/main.go) | `agentcert/itbench-experiment:latest` | [`experiments/itbench/`](experiments/itbench/) and [`chaos-charts/faults/itbench/`](../chaos-charts/faults/itbench/) |
+
+The ACE setup scripts build or obtain these images as part of the
+[monorepo setup](../docs/setup/README.md). The ITBench runner is built from
+[`build/Dockerfile.itbench`](build/Dockerfile.itbench); the standard Litmus
+runner uses [`build/Dockerfile`](build/Dockerfile). When changing a fault, check
+its Go implementation, the matching chart manifest, and the runner selected by
+the chart's image and `-name` argument.
+
+The sections below describe the upstream Litmus Go experiment SDK and
+contribution workflow. For ACE ITBench faults, start with the
+[ITBench fault catalog](experiments/itbench/README.md).
+
+## Upstream Litmus Go
 
 [![Slack Channel](https://img.shields.io/badge/Slack-Join-purple)](https://slack.litmuschaos.io)
 ![GitHub Workflow](https://github.com/litmuschaos/litmus-go/actions/workflows/push.yml/badge.svg?branch=master)
@@ -21,7 +43,7 @@ The Litmus SDK provides a simple way to bootstrap your experiment and helps crea
 
 It generates the custom chaos experiments with some default Pre & Post Chaos Checks (AUT & Auxiliary Applications status checks). It can use the existing chaoslib (present inside /chaoslib directory), if available else It will create a new chaoslib inside the corresponding directory.
 
-Refer [Litmus-SDK](https://github.com/litmuschaos/litmus-go/blob/master/contribute/developer-guide/README.md) for more details.
+Refer to the [Litmus SDK developer guide](contribute/developer-guide/README.md) for more details.
 
 ## How to get started?
 

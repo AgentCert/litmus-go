@@ -8,7 +8,7 @@
 </tr>
 <tr>
  <td> Pod Network Latency </td>
- <td> This experiment causes flaky access to application replica by injecting network delay using pumba. It injects latency on the specified container by starting a traffic control (tc) process with netem rules to add egress delays. It Can test the application's resilience to lossy/flaky network </td>
+ <td> This experiment adds network delay to a target pod using Linux traffic control (tc/netem) in its network namespace. It tests application behavior during delayed connectivity. </td>
  <td>  <a href="https://litmuschaos.github.io/litmus/experiments/categories/pods/pod-network-latency/"> Here </a> </td>
  </tr>
  </table>
